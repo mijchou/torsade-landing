@@ -89,11 +89,19 @@
   font-weight: 600;
 }
 .app-budgets tbody tr { border-bottom: 1px solid var(--border); }
+:lang(zh-Hant) .app-budgets td:first-of-type { text-wrap: balance; }
+.app-budgets .build-time {
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 @media (min-width: 960px) {
-  .app-budgets thead th:first-child { width: 26%; }
-  .app-budgets thead th:last-child { width: 26%; text-align: right; }
+  .app-budgets thead th:first-child { width: 22%; }
+  .app-budgets thead th:nth-child(3) { width: 15%; white-space: nowrap; }
+  .app-budgets thead th:last-child { width: 20%; text-align: right; }
+  .app-budgets .build-time, .app-budgets thead th:nth-child(3) { text-align: center; }
   .app-budgets tbody :is(th, td) { padding-block: 1.25rem; }
-  .app-budgets :is(th, td):not(:last-child) { padding-right: 2rem; }
+  .app-budgets :is(th, td):not(:last-child) { padding-right: 1.5rem; }
 }
 
 .split {
@@ -182,14 +190,15 @@ summary:hover { color: var(--accent-muted); }
   .app-budgets thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .app-budgets tbody tr {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr auto auto;
     align-items: baseline;
     gap: .5rem 1rem;
     padding-block: 1.2rem;
   }
   .app-budgets tbody :is(th, td) { padding: 0; }
   .app-budgets td:first-of-type { grid-column: 1 / -1; }
-  .app-budgets td:last-child { grid-column: 2; grid-row: 1; }
+  .app-budgets .build-time { grid-column: 2; grid-row: 1; color: var(--fg-muted); }
+  .app-budgets td:last-child { grid-column: 3; grid-row: 1; }
   .split { grid-template-columns: 1fr; row-gap: 2rem; }
   .split > div:first-child { max-width: 36rem; }
   .estimate-top { justify-content: flex-start; column-gap: 4rem; }
@@ -201,6 +210,10 @@ summary:hover { color: var(--accent-muted); }
   .split { padding-block: 3.5rem; }
   .steps li { padding-left: 2.35rem; }
   .price-list > div { padding-block: 1.2rem; }
+  .app-budgets tbody tr { grid-template-columns: 1fr auto; column-gap: .5rem; }
+  .app-budgets tbody th { grid-column: 1 / -1; }
+  .app-budgets .build-time { grid-row: 2; font-size: .9375rem; }
+  .app-budgets td:last-child { grid-column: 1; grid-row: 2; text-align: left; }
 }
 @media (max-width: 580px) {
   .intro h1 { font-size: clamp(2.25rem, 10vw, 3rem); }
@@ -213,9 +226,8 @@ summary:hover { color: var(--accent-muted); }
   .unit { font-size: .8125rem; }
   .text-link { gap: .4rem; font-size: .875rem; }
   .price-list .description, .app-budgets td:first-of-type { font-size: .9rem; }
-  .app-budgets tbody tr { column-gap: .5rem; padding-block: 1.1rem; }
-  :lang(en) .app-budgets tbody tr { grid-template-columns: 1fr; gap: .4rem; }
-  :lang(en) .app-budgets td:last-child { grid-column: 1; grid-row: 2; text-align: left; }
+  .app-budgets tbody tr { padding-block: 1.1rem; }
+  .app-budgets .build-time { font-size: .875rem; }
   .running-costs > div, .estimate-top { flex-direction: column; }
   .steps h3, summary { font-size: 1.05rem; }
   .steps p, .questions p { font-size: .9375rem; }
@@ -225,4 +237,6 @@ summary:hover { color: var(--accent-muted); }
   .text-link { font-size: .8125rem; }
   .price-list dt, .app-budgets tbody th { font-size: 1.125rem; }
   .price, .app-budgets td:last-child { font-size: .9375rem; }
+  .app-budgets .build-time { font-size: .8125rem; }
+  :lang(en) .app-budgets .build-time { grid-column: 1 / -1; grid-row: 3; }
 }
