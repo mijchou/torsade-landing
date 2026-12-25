@@ -55,6 +55,19 @@ body { background-color: var(--bg); }
 }
 .img-fallback { padding: 3rem; opacity: 0.4; }
 
+/* Dashboard previews */
+#trophy-sales [role="tab"] {
+  min-height: 44px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--fg-muted);
+}
+#trophy-sales [role="tab"]:hover { color: var(--fg); }
+#trophy-sales [role="tab"][aria-selected="true"] {
+  color: var(--fg);
+  border-color: currentColor;
+}
+
 /* Wordmark type (tunable via the :root vars above — no rebuild needed) */
 .tx-wordmark {
   font-size: var(--wordmark-size);
