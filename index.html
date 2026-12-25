@@ -199,29 +199,29 @@
           <figure class="min-w-0">
             <div role="tablist" aria-labelledby="trophy-title" hidden
                  class="mb-5 space-x-6 border-b border-hairline text-sm font-semibold">
-              <button type="button" role="tab" id="products-tab" aria-controls="products-panel"
-                      aria-selected="true" data-zh="商品分析">Product Analysis</button>
               <button type="button" role="tab" id="overview-tab" aria-controls="overview-panel"
-                      aria-selected="false" tabindex="-1" data-zh="營運概覽">Business Overview</button>
+                      aria-selected="true" data-zh="營運概覽">Business Overview</button>
+              <button type="button" role="tab" id="products-tab" aria-controls="products-panel"
+                      aria-selected="false" tabindex="-1" data-zh="商品分析">Product Analysis</button>
             </div>
-            <div role="tabpanel" id="products-panel" aria-labelledby="products-tab">
-              <a href="images/trophy-sales2.png" target="_blank" rel="noopener"
-                 class="block cursor-zoom-in rounded-xl">
-                <span class="sr-only" data-zh="在新分頁放大查看獎盃銷售排行、商品圖片與庫存變化。">
-                  Open a larger view of trophy sales rankings, the featured product and stock history in a new tab.
-                </span>
-                <img src="images/trophy-sales2.png" alt="" width="1216" height="731"
-                     class="w-full rounded-xl border border-hairline shadow-lg"
-                     loading="lazy" decoding="async" />
-              </a>
-            </div>
-            <div role="tabpanel" id="overview-panel" aria-labelledby="overview-tab" hidden>
+            <div role="tabpanel" id="overview-panel" aria-labelledby="overview-tab">
               <a href="images/trophy-sales1.png" target="_blank" rel="noopener"
                  class="block cursor-zoom-in rounded-xl">
                 <span class="sr-only" data-zh="在新分頁放大查看營收趨勢、商品類別表現、前十大客戶與客戶活躍狀況。">
                   Open a larger view of revenue trends, category performance, top customers and customer health in a new tab.
                 </span>
                 <img src="images/trophy-sales1.png" alt="" width="1216" height="731"
+                     class="w-full rounded-xl border border-hairline shadow-lg"
+                     loading="lazy" decoding="async" />
+              </a>
+            </div>
+            <div role="tabpanel" id="products-panel" aria-labelledby="products-tab" hidden>
+              <a href="images/trophy-sales2.png" target="_blank" rel="noopener"
+                 class="block cursor-zoom-in rounded-xl">
+                <span class="sr-only" data-zh="在新分頁放大查看獎盃銷售排行、商品圖片與庫存變化。">
+                  Open a larger view of trophy sales rankings, the featured product and stock history in a new tab.
+                </span>
+                <img src="images/trophy-sales2.png" alt="" width="1216" height="731"
                      class="w-full rounded-xl border border-hairline shadow-lg"
                      loading="lazy" decoding="async" />
               </a>
@@ -246,7 +246,7 @@
               The owner can track units sold, revenue and stock levels for each
               design, see what customers order most often and spot shifts in demand.
             </p>
-            <a id="trophy-enlarge" href="images/trophy-sales2.png" target="_blank" rel="noopener"
+            <a id="trophy-enlarge" href="images/trophy-sales1.png" target="_blank" rel="noopener"
                class="mt-8 inline-flex items-center gap-2 text-base font-semibold text-fg underline-offset-4 hover:underline"
                data-zh="放大查看儀表板 →">
               View larger image →
