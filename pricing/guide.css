@@ -1,0 +1,191 @@
+/* The width and the header follow the landing page. */
+.intro {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: center;
+  gap: 3rem;
+  padding-block: clamp(3.25rem, 5vw, 4.5rem);
+}
+.intro h1 {
+  font-size: clamp(3rem, 6vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -.035em;
+}
+.intro img { width: 100%; }
+.intro-copy, .lead, .steps p, .questions p {
+  color: var(--fg-muted);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.intro-copy { margin-top: 1.2rem; max-width: 32rem; font-size: 1.125rem; }
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 44px;
+  margin-top: .75rem;
+  font-weight: 600;
+  font-size: .9375rem;
+  text-underline-offset: .3em;
+}
+.text-link:hover { text-decoration: underline; }
+.kicker {
+  font: 600 .75rem/1.5 system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+}
+.rates-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .4rem 1rem;
+  padding-bottom: .85rem;
+  border-bottom: 1px solid var(--fg);
+  color: var(--fg-muted);
+  font-size: .875rem;
+}
+.rates-heading h2 { color: var(--fg); }
+.price-list > div {
+  display: grid;
+  grid-template-columns: 1.1fr 1.9fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.price-list dt { font-size: 1.45rem; line-height: 1.2; font-weight: 600; }
+.price-list .description {
+  color: var(--fg-muted);
+  font-size: .9375rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.price {
+  white-space: nowrap;
+  text-align: right;
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  letter-spacing: -.025em;
+  font-variant-numeric: tabular-nums;
+}
+.unit { font-size: .875rem; color: var(--fg-muted); letter-spacing: 0; }
+.note { font-size: .875rem; line-height: 1.65; color: var(--fg-muted); text-wrap: pretty; }
+.rates { padding-bottom: clamp(3.5rem, 7vw, 6rem); }
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  column-gap: clamp(3rem, 8vw, 8rem);
+  border-top: 1px solid var(--border);
+  padding-block: clamp(4rem, 8vw, 6rem);
+}
+.split .kicker { margin-bottom: 1.15rem; color: var(--fg-muted); }
+.section-title { font-size: clamp(2.2rem, 3.4vw, 3rem); font-weight: 600; letter-spacing: -.025em; line-height: 1.1; text-wrap: balance; }
+.lead { margin-top: 1.25rem; }
+.estimate-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.6rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.estimate-top dt { color: var(--fg-muted); font-size: .875rem; }
+.estimate-top dd { margin-top: .45rem; font-size: clamp(1.65rem, 2.5vw, 2.125rem); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
+.running-costs > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .375rem 1rem;
+  margin-top: 1.35rem;
+}
+.running-costs .amount { font-size: .95rem; font-weight: 600; }
+.running-costs .note { flex-basis: 100%; }
+
+.steps { counter-reset: stage; }
+.steps li { position: relative; padding-left: 3.5rem; counter-increment: stage; }
+.steps li::before {
+  content: counter(stage, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: .1rem;
+  color: var(--fg-muted);
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+}
+.steps li + li { margin-top: 1.9rem; }
+.steps h3, summary { font-size: 1.125rem; line-height: 1.45; font-weight: 600; }
+.steps p, .questions p { margin-top: .45rem; font-size: .975rem; }
+details { border-bottom: 1px solid var(--border); }
+details:first-child { border-top: 1px solid var(--border); }
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "";
+  flex: none;
+  width: .95rem;
+  height: .95rem;
+  background: linear-gradient(currentColor,currentColor) center / 100% 1px no-repeat,
+              linear-gradient(currentColor,currentColor) center / 1px 100% no-repeat;
+}
+details[open] summary::after { background-size: 100% 1px, 0 0; }
+details[open] { padding-bottom: 1.25rem; }
+details[open] summary { padding-bottom: .45rem; }
+summary:hover { color: var(--accent-muted); }
+.questions p { max-width: 36rem; }
+
+:lang(zh-Hant) .intro h1 { font-size: clamp(2rem, 4.35vw, 3.625rem); line-height: 1.25; }
+:lang(zh-Hant) .section-title { font-size: clamp(1.8rem, 2.7vw, 2.375rem); line-height: 1.35; }
+:lang(zh-Hant) .price-list dt { font-size: 1.25rem; }
+:lang(zh-Hant) .kicker { font-size: .875rem; }
+
+@media (max-width: 959px) {
+  .price-list > div { grid-template-columns: 1fr auto; gap: .5rem 2rem; align-items: baseline; }
+  .price-list .description { grid-column: 1 / -1; max-width: 36rem; }
+  .price { grid-column: 2; grid-row: 1; }
+  .split { grid-template-columns: 1fr; row-gap: 2rem; }
+  .split > div:first-child { max-width: 36rem; }
+  .estimate-top { justify-content: flex-start; column-gap: 4rem; }
+}
+@media (max-width: 767px) {
+  .intro { grid-template-columns: 1fr; padding-block: 2.75rem 2rem; }
+  .intro img { display: none; }
+  .intro-copy { font-size: 1rem; }
+  .split { padding-block: 3.5rem; }
+  .steps li { padding-left: 2.35rem; }
+  .price-list > div { padding-block: 1.2rem; }
+}
+@media (max-width: 580px) {
+  .intro h1 { font-size: clamp(2.25rem, 10vw, 3rem); }
+  :lang(zh-Hant) .intro h1 { font-size: clamp(1.65rem, 7.8vw, 2.3rem); }
+  .rates-heading { font-size: .75rem; }
+  .price-list > div { column-gap: .65rem; padding-block: 1.1rem; }
+  .price-list dt { font-size: 1.25rem; text-wrap: balance; }
+  :lang(zh-Hant) .price-list dt { font-size: 1.125rem; }
+  .price { font-size: 1rem; }
+  .unit { font-size: .8125rem; }
+  .text-link { gap: .4rem; font-size: .875rem; }
+  .price-list .description { font-size: .9rem; }
+  .running-costs > div, .estimate-top { flex-direction: column; }
+  .steps h3, summary { font-size: 1.05rem; }
+  .steps p, .questions p { font-size: .9375rem; }
+}
+@media (max-width: 374px) {
+  .intro .flex { column-gap: .9rem; }
+  .text-link { font-size: .8125rem; }
+  .price-list dt { font-size: 1.125rem; }
+  .price { font-size: .9375rem; }
+}

@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- ─────────────────────────────  SEO  ───────────────────────────── -->
-  <title>Torsade Technologies — Analytics and bespoke digital tools</title>
+  <title data-zh="Torsade Technologies — 數據分析與客製化數位工具">Torsade Technologies — Analytics and bespoke digital tools</title>
   <meta
     name="description"
     content="Torsade Technologies builds data-driven solutions — analytics and bespoke digital tools that help businesses understand their customers and grow."
   />
 
-  <!-- Canonical (TODO: set real domain before launch) -->
+  <!-- Canonical -->
   <link rel="canonical" href="https://torsade.com.tw/" />
 
   <!-- Open Graph (link previews) -->
@@ -42,74 +42,8 @@
     rel="stylesheet"
   />
 
-  <!--
-    Tailwind CSS — local build (src/input.css → dist/output.css).
-    Run `npm run watch` while editing, or `npm run build` for a minified output.
-    The Tailwind theme (brand colors/fonts) lives in tailwind.config.js; the
-    :root design tokens below stay inline so they're tunable without a rebuild.
-  -->
   <link rel="stylesheet" href="dist/output.css" />
-
-  <style>
-    /* ───────────  Tunable design tokens (single source of truth)  ─────────── */
-    :root {
-      --bg: #FFFFFF;            /* page background */
-      --bg-rgb: 255 255 255;    /* channels of --bg, for translucent header */
-
-      --header-border: #E5E5E5; /* hairline under header */
-      --header-opacity: 0.85;   /* header background translucency */
-      --header-blur: 12px;      /* backdrop blur behind header */
-      --header-h-desktop: 84px; /* logo + breathing room */
-      --header-h-mobile: 56px;
-
-      /* Foreground / text colors — strictly black & white/grey */
-      --fg: #0A0A0A;            /* primary text + wordmark */
-      --fg-muted: #6B6B6B;      /* secondary/body text */
-
-      /* Accent — black (intentionally no color) */
-      --accent: #0A0A0A;
-      --accent-muted: #404040;
-
-      /* Shared hairline border */
-      --border: #E5E5E5;
-
-      /* Wordmark (Crimson Pro, serif) */
-      --wordmark-size: 1.6rem;
-      --wordmark-weight: 600;
-      --wordmark-tracking: 0.02em;
-    }
-
-    html { scroll-behavior: smooth; }
-    body { background-color: var(--bg); }
-
-    /* Sticky, translucent, blurred header */
-    .site-header {
-      height: var(--header-h-desktop);
-      background-color: rgb(var(--bg-rgb) / var(--header-opacity));
-      -webkit-backdrop-filter: blur(var(--header-blur));
-      backdrop-filter: blur(var(--header-blur));
-      border-bottom: 1px solid var(--header-border);
-    }
-    @media (max-width: 640px) {
-      .site-header { height: var(--header-h-mobile); }
-    }
-
-    /* Offset in-page scroll targets so they clear the sticky header */
-    #services, #work, #contact {
-      scroll-margin-top: calc(var(--header-h-desktop) + 8px);
-    }
-
-    /* Wordmark type (tunable via the :root vars above — no rebuild needed) */
-    .tx-wordmark {
-      font-size: var(--wordmark-size);
-      font-weight: var(--wordmark-weight);
-      letter-spacing: var(--wordmark-tracking);
-      line-height: 1;
-    }
-
-    /* Right-column image: graceful fallback if the screenshot isn't present */
-    .img-fallback { padding: 3rem; opacity: 0.4; }
-  </style>
+  <link rel="stylesheet" href="src/site.css" />
 </head>
 
 <body id="top" class="font-sans text-fg antialiased">
@@ -124,12 +58,13 @@
 
       <!-- Right: nav + language toggle -->
       <div class="flex items-center gap-6 sm:gap-8">
-        <nav class="hidden items-center gap-6 text-sm text-fgmuted sm:flex lg:gap-8">
-          <a href="#services" class="transition-colors hover:text-fg" data-i18n="nav.services">Services</a>
-          <a href="#work" class="transition-colors hover:text-fg" data-i18n="nav.work">Work</a>
-          <a href="#contact" class="transition-colors hover:text-fg" data-i18n="nav.contact">Contact</a>
+        <nav class="flex items-center gap-6 text-sm text-fgmuted lg:gap-8">
+          <a href="#services" class="hidden hover:text-fg sm:block" data-zh="服務">Services</a>
+          <a href="#work" class="hidden hover:text-fg sm:block" data-zh="案例">Work</a>
+          <a href="pricing/" data-site-link class="py-3 hover:text-fg" data-zh="專案預算">Pricing</a>
+          <a href="#contact" class="hidden hover:text-fg sm:block" data-zh="聯絡">Contact</a>
         </nav>
-        <button id="langToggle" type="button"
+        <button id="langToggle" type="button" hidden
                 class="rounded-full border border-hairline px-3 py-1.5 text-xs font-semibold tracking-wide text-fg transition-colors hover:border-accent hover:text-accent sm:text-sm">
           中
         </button>
@@ -141,15 +76,15 @@
     <!-- ─────────────────────────────  HERO  ───────────────────────────── -->
     <section class="mx-auto max-w-6xl px-6 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24">
       <div class="max-w-3xl">
-        <p class="font-brand text-sm font-semibold uppercase tracking-[0.3em] text-fgmuted" data-i18n="hero.eyebrow">
+        <p class="font-brand text-sm font-semibold uppercase tracking-[0.3em] text-fgmuted" data-zh="數據分析與數位工具">
           Data &amp; digital tools
         </p>
 
-        <h1 class="mt-6 font-brand text-4xl font-semibold leading-[1.1] tracking-tight text-fg sm:text-6xl lg:text-7xl" data-i18n="hero.headline">
-          Turning data<br />into decisions.
+        <h1 class="mt-6 font-brand text-4xl font-semibold leading-[1.1] tracking-tight text-fg sm:text-6xl lg:text-7xl">
+          <span data-zh="讓數據成為">Turning data</span><br /><span data-zh="決策的依據。">into decisions.</span>
         </h1>
 
-        <p class="mt-7 max-w-xl text-base leading-relaxed text-fgmuted sm:text-lg" data-i18n="hero.subcopy">
+        <p class="mt-7 max-w-xl text-base leading-relaxed text-fgmuted sm:text-lg" data-zh="Torsade Technologies 打造以數據為核心的解決方案，透過數據分析與客製化數位工具，協助企業深入了解顧客，推動業務成長。">
           Torsade Technologies builds data-driven solutions — analytics and
           bespoke digital tools that help businesses understand their customers
           and grow.
@@ -158,12 +93,12 @@
         <div class="mt-10 flex flex-wrap items-center gap-4">
           <a href="#contact"
              class="inline-flex items-center justify-center rounded-md bg-accent px-7 py-3.5 text-base font-semibold tracking-wide text-bg transition-opacity hover:opacity-90"
-             data-i18n="hero.cta">
+             data-zh="聯絡我們">
             Get in touch
           </a>
           <a href="#work"
              class="inline-flex items-center justify-center rounded-md border border-hairline px-7 py-3.5 text-base font-semibold tracking-wide text-fg transition-colors hover:border-accent"
-             data-i18n="hero.secondary">
+             data-zh="查看案例">
             See our work
           </a>
         </div>
@@ -173,45 +108,50 @@
     <!-- ─────────────────────────────  SERVICES  ───────────────────────── -->
     <section id="services" class="border-t border-hairline">
       <div class="mx-auto max-w-6xl px-6 py-16 sm:px-8 sm:py-24">
-        <p class="font-brand text-sm font-semibold uppercase tracking-[0.3em] text-fgmuted" data-i18n="services.eyebrow">
+        <p class="font-brand text-sm font-semibold uppercase tracking-[0.3em] text-fgmuted" data-zh="服務">
           Services
         </p>
-        <h2 class="mt-4 max-w-2xl font-brand text-3xl font-semibold tracking-tight text-fg sm:text-4xl" data-i18n="services.heading">
+        <h2 class="mt-4 max-w-2xl font-brand text-3xl font-semibold tracking-tight text-fg sm:text-4xl" data-zh="協助企業善用數據。">
           How we help businesses use their data.
         </h2>
 
         <div class="mt-12 grid gap-6 md:grid-cols-3">
           <!-- Card 1 -->
           <div class="rounded-lg border border-hairline p-7">
-            <h3 class="font-brand text-xl font-semibold text-fg" data-i18n="services.card1.title">
+            <h3 class="font-brand text-xl font-semibold text-fg" data-zh="數據與分析">
               Data &amp; Analytics
             </h3>
-            <p class="mt-3 text-sm leading-relaxed text-fgmuted" data-i18n="services.card1.body">
+            <p class="mt-3 text-sm leading-relaxed text-fgmuted" data-zh="透過儀表板與報表，掌握顧客行為、銷售與營運趨勢。">
               Dashboards and reports that reveal trends in customer behavior,
               sales and operations.
             </p>
           </div>
           <!-- Card 2 -->
           <div class="rounded-lg border border-hairline p-7">
-            <h3 class="font-brand text-xl font-semibold text-fg" data-i18n="services.card2.title">
+            <h3 class="font-brand text-xl font-semibold text-fg" data-zh="探索平台">
               Discovery Platforms
             </h3>
-            <p class="mt-3 text-sm leading-relaxed text-fgmuted" data-i18n="services.card2.body">
+            <p class="mt-3 text-sm leading-relaxed text-fgmuted" data-zh="透過 Yellow Grapes 等應用程式與地圖，幫助人們發現感興趣的商家與產品。">
               Apps and maps like Yellow Grapes that help people discover
               businesses and products.
             </p>
           </div>
           <!-- Card 3 -->
           <div class="rounded-lg border border-hairline p-7">
-            <h3 class="font-brand text-xl font-semibold text-fg" data-i18n="services.card3.title">
+            <h3 class="font-brand text-xl font-semibold text-fg" data-zh="顧問與整合">
               Consulting &amp; Integration
             </h3>
-            <p class="mt-3 text-sm leading-relaxed text-fgmuted" data-i18n="services.card3.body">
+            <p class="mt-3 text-sm leading-relaxed text-fgmuted" data-zh="協助團隊整合各項數據來源，並打造真正貼合營運方式的工具。">
               We help teams unify their data sources and build the tooling that
               fits how their business actually runs.
             </p>
           </div>
         </div>
+        <a href="pricing/" data-site-link
+           class="mt-7 inline-flex items-center gap-3 py-2 font-semibold underline-offset-4 hover:underline">
+          <span data-zh="查看專案預算與合作流程">Explore pricing &amp; process</span>
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
 
@@ -221,13 +161,13 @@
                   md:grid md:grid-cols-2 md:items-center md:gap-16">
         <!-- Left: case-study copy -->
         <div>
-          <p class="font-brand text-sm font-semibold uppercase tracking-[0.3em] text-fgmuted" data-i18n="work.eyebrow">
+          <p class="font-brand text-sm font-semibold uppercase tracking-[0.3em] text-fgmuted" data-zh="Torsade 專案">
             A Torsade project
           </p>
           <h2 class="mt-4 font-brand text-3xl font-semibold tracking-tight text-fg sm:text-4xl">
             Yellow Grapes
           </h2>
-          <p class="mt-5 max-w-md text-base leading-relaxed text-fgmuted" data-i18n="work.body">
+          <p class="mt-5 max-w-md text-base leading-relaxed text-fgmuted" data-zh="Yellow Grapes 是一款以地圖為核心的行動應用程式，讓人們更容易接觸與探索葡萄酒的世界，也拉近了葡萄酒產業與消費者之間的距離。這款應用程式由 Torsade 開發與營運，展現數據如何幫助人們探索新事物。">
             Yellow Grapes is a map-based mobile app dedicated to making the
             world of wine more discoverable, accessible and connected, bridging
             the gap between the wine industry and its consumers. Built and
@@ -235,7 +175,7 @@
           </p>
           <a href="https://yellow.grapes.com.tw" target="_blank" rel="noopener"
              class="mt-8 inline-flex items-center gap-2 text-base font-semibold text-fg underline-offset-4 transition-colors hover:text-accentmuted hover:underline"
-             data-i18n="work.link">
+             data-zh="前往 Yellow Grapes →">
             Visit Yellow Grapes →
           </a>
         </div>
@@ -256,13 +196,13 @@
     <!-- ─────────────────────────  ABOUT + CONTACT  ─────────────────────── -->
     <section id="contact" class="border-t border-hairline">
       <div class="mx-auto max-w-2xl px-6 py-16 text-center sm:px-8 sm:py-24">
-        <p class="font-brand text-sm font-semibold uppercase tracking-[0.3em] text-fgmuted" data-i18n="contact.eyebrow">
+        <p class="font-brand text-sm font-semibold uppercase tracking-[0.3em] text-fgmuted" data-zh="關於與聯絡">
           About &amp; Contact
         </p>
-        <h2 class="mt-4 font-brand text-3xl font-semibold tracking-tight text-fg sm:text-4xl" data-i18n="contact.heading">
+        <h2 class="mt-4 font-brand text-3xl font-semibold tracking-tight text-fg sm:text-4xl" data-zh="一起用你的數據打造點什麼。">
           Let's build something together.
         </h2>
-        <p class="mx-auto mt-5 max-w-md text-base leading-relaxed text-fgmuted" data-i18n="contact.body">
+        <p class="mx-auto mt-5 max-w-md text-base leading-relaxed text-fgmuted" data-zh="Torsade Technologies Company Limited 協助各行各業善用數據。歡迎告訴我們你的需求，我們會盡快與你聯繫。">
           Torsade Technologies Company Limited helps businesses make better use
           of their data. Tell us what you're working on and we'll be in touch.
         </p>
@@ -282,112 +222,20 @@
         <span class="tx-wordmark font-brand">Torsade</span>
       </a>
 
-      <nav class="flex items-center gap-8 text-sm text-fgmuted">
-        <a href="#services" class="transition-colors hover:text-fg" data-i18n="nav.services">Services</a>
-        <a href="#work" class="transition-colors hover:text-fg" data-i18n="nav.work">Work</a>
+      <nav class="flex flex-wrap items-center justify-center gap-x-6 gap-y-4 text-sm text-fgmuted sm:gap-x-8">
+        <a href="#services" class="transition-colors hover:text-fg" data-zh="服務">Services</a>
+        <a href="#work" class="transition-colors hover:text-fg" data-zh="案例">Work</a>
+        <a href="pricing/" data-site-link class="transition-colors hover:text-fg" data-zh="專案預算">Pricing</a>
         <a href="mailto:contact@torsade.com.tw" class="transition-colors hover:text-fg">contact@torsade.com.tw</a>
       </nav>
     </div>
     <div class="mx-auto max-w-6xl px-6 pb-8 sm:px-8">
-      <p class="text-xs text-fgmuted" data-i18n="footer.copyright">
+      <p class="text-xs text-fgmuted" data-zh="© 2026 Torsade Technologies Company Limited. 版權所有。">
         © 2026 Torsade Technologies Company Limited. All rights reserved.
       </p>
     </div>
   </footer>
 
-  <script>
-    // ─────────────  i18n (English / 繁體中文)  ─────────────
-    // Static dictionary; values may contain markup (applied via innerHTML).
-    // Brand names ("Torsade", "Yellow Grapes") stay as-is in both languages.
-    var I18N = {
-      en: {
-        'nav.services': 'Services',
-        'nav.work': 'Work',
-        'nav.contact': 'Contact',
-        'hero.eyebrow': 'Data & digital tools',
-        'hero.headline': 'Turning data<br />into decisions.',
-        'hero.subcopy': 'Torsade Technologies builds data-driven solutions — analytics and bespoke digital tools that help businesses understand their customers and grow.',
-        'hero.cta': 'Get in touch',
-        'hero.secondary': 'See our work',
-        'services.eyebrow': 'Services',
-        'services.heading': 'How we help businesses use their data.',
-        'services.card1.title': 'Data & Analytics',
-        'services.card1.body': 'Dashboards and reports that reveal trends in customer behavior, sales and operations.',
-        'services.card2.title': 'Discovery Platforms',
-        'services.card2.body': 'Apps and maps like Yellow Grapes that help people discover businesses and products.',
-        'services.card3.title': 'Consulting & Integration',
-        'services.card3.body': 'We help teams unify their data sources and build the tooling that fits how their business actually runs.',
-        'work.eyebrow': 'A Torsade project',
-        'work.body': 'Yellow Grapes is a map-based mobile app dedicated to making the world of wine more discoverable, accessible and connected, bridging the gap between the wine industry and its consumers. Built and operated by Torsade as a showcase of data-driven discovery.',
-        'work.link': 'Visit Yellow Grapes →',
-        'contact.eyebrow': 'About & Contact',
-        'contact.heading': "Let's build something together.",
-        'contact.body': "Torsade Technologies Company Limited helps businesses make better use of their data. Tell us what you're working on and we'll be in touch.",
-        'footer.copyright': '© 2026 Torsade Technologies Company Limited. All rights reserved.'
-      },
-      zh: {
-        'nav.services': '服務',
-        'nav.work': '案例',
-        'nav.contact': '聯絡',
-        'hero.eyebrow': '數據分析與數位工具',
-        'hero.headline': '讓數據成為<br />決策的依據。',
-        'hero.subcopy': 'Torsade Technologies 打造以數據為核心的解決方案，透過數據分析與客製化數位工具，協助企業深入了解顧客，推動業務成長。',
-        'hero.cta': '聯絡我們',
-        'hero.secondary': '查看案例',
-        'services.eyebrow': '服務',
-        'services.heading': '協助企業善用數據。',
-        'services.card1.title': '數據與分析',
-        'services.card1.body': '透過儀表板與報表，掌握顧客行為、銷售與營運趨勢。',
-        'services.card2.title': '探索平台',
-        'services.card2.body': '透過 Yellow Grapes 等應用程式與地圖，幫助人們發現感興趣的商家與產品。',
-        'services.card3.title': '顧問與整合',
-        'services.card3.body': '協助團隊整合各項數據來源，並打造真正貼合營運方式的工具。',
-        'work.eyebrow': 'Torsade 專案',
-        'work.body': 'Yellow Grapes 是一款以地圖為核心的行動應用程式，讓人們更容易接觸與探索葡萄酒的世界，也拉近了葡萄酒產業與消費者之間的距離。這款應用程式由 Torsade 開發與營運，展現數據如何幫助人們探索新事物。',
-        'work.link': '前往 Yellow Grapes →',
-        'contact.eyebrow': '關於與聯絡',
-        'contact.heading': '一起用你的數據打造點什麼。',
-        'contact.body': 'Torsade Technologies Company Limited 協助各行各業善用數據。歡迎告訴我們你的需求，我們會盡快與你聯繫。',
-        'footer.copyright': '© 2026 Torsade Technologies Company Limited. 版權所有。'
-      }
-    };
-
-    var langToggle = document.getElementById('langToggle');
-
-    function applyLang(lang) {
-      if (!I18N[lang]) lang = 'en';
-      var dict = I18N[lang];
-      document.querySelectorAll('[data-i18n]').forEach(function (el) {
-        var val = dict[el.getAttribute('data-i18n')];
-        if (val != null) el.innerHTML = val;
-      });
-      document.documentElement.lang = (lang === 'zh') ? 'zh-Hant' : 'en';
-      if (langToggle) {
-        // Button shows the *other* language you can switch to.
-        langToggle.textContent = (lang === 'zh') ? 'EN' : '中';
-        langToggle.setAttribute('aria-label', (lang === 'zh') ? 'Switch to English' : '切換至繁體中文');
-      }
-      try { localStorage.setItem('torsade-lang', lang); } catch (e) {}
-      window.__txLang = lang;
-    }
-
-    (function initLang() {
-      var saved;
-      try { saved = localStorage.getItem('torsade-lang'); } catch (e) {}
-      // NOTE (temporary): Browser language detection is disabled — the site defaults to
-      // English for first-time visitors. A saved preference (localStorage 'torsade-lang')
-      // is still respected, so switching via the toggle persists. To revert to
-      // auto-detecting the browser locale, restore the commented-out line below and
-      // delete the "var lang = saved || 'en';" line.
-      // var lang = saved || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
-      var lang = saved || 'en';
-      applyLang(lang);
-      if (langToggle) {
-        langToggle.addEventListener('click', function () {
-          applyLang(window.__txLang === 'zh' ? 'en' : 'zh');
-        });
-      }
-    })();
-  </script>
+  <script src="src/language.js"></script>
 </body>
 </html>

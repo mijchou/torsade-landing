@@ -1,0 +1,64 @@
+/* ───────────  Tunable design tokens (single source of truth)  ─────────── */
+:root {
+  --bg: #FFFFFF;            /* page background */
+  --bg-rgb: 255 255 255;    /* channels of --bg, for translucent header */
+
+  --header-border: #E5E5E5; /* hairline under header */
+  --header-opacity: 0.85;   /* header background translucency */
+  --header-blur: 12px;      /* backdrop blur behind header */
+  --header-h-desktop: 84px; /* logo + breathing room */
+  --header-h-mobile: 56px;
+
+  /* Foreground / text colors — strictly black & white/grey */
+  --fg: #0A0A0A;            /* primary text + wordmark */
+  --fg-muted: #6B6B6B;      /* secondary/body text */
+
+  /* Accent — black (intentionally no color) */
+  --accent: #0A0A0A;
+  --accent-muted: #404040;
+
+  /* Shared hairline border */
+  --border: #E5E5E5;
+
+  /* Wordmark (Crimson Pro, serif) */
+  --wordmark-size: 1.6rem;
+  --wordmark-weight: 600;
+  --wordmark-tracking: 0.02em;
+}
+
+html { scroll-padding-top: calc(var(--header-h-desktop) + 8px); }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+body { background-color: var(--bg); }
+
+/* Sticky, translucent, blurred header */
+.site-header {
+  height: var(--header-h-desktop);
+  background-color: rgb(var(--bg-rgb) / var(--header-opacity));
+  -webkit-backdrop-filter: blur(var(--header-blur));
+  backdrop-filter: blur(var(--header-blur));
+  border-bottom: 1px solid var(--header-border);
+}
+@media (max-width: 639px) {
+  .site-header { height: var(--header-h-mobile); }
+  html { scroll-padding-top: calc(var(--header-h-mobile) + 8px); }
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+#langToggle { min-width: 46px; min-height: 38px; }
+@media (pointer: coarse) {
+  #langToggle { min-height: 44px; }
+}
+.img-fallback { padding: 3rem; opacity: 0.4; }
+
+/* Wordmark type (tunable via the :root vars above — no rebuild needed) */
+.tx-wordmark {
+  font-size: var(--wordmark-size);
+  font-weight: var(--wordmark-weight);
+  letter-spacing: var(--wordmark-tracking);
+  line-height: 1;
+}

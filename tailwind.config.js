@@ -1,13 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  // Scan the page so JIT generates exactly the utilities/variants used,
-  // including arbitrary values (e.g. tracking-[0.3em]).
-  content: ['./index.html'],
+  content: ['./index.html', './pricing/index.html'],
   theme: {
     extend: {
-      // Brand palette — mirrors the :root design tokens in index.html.
-      // (The actual values live in index.html's <style> so they stay tunable
-      // without a rebuild; these just let Tailwind utilities reference them.)
+      // Shared design tokens live in src/site.css.
       colors: {
         bg: 'var(--bg)',
         fg: 'var(--fg)',
