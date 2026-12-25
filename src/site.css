@@ -56,16 +56,78 @@ body { background-color: var(--bg); }
 .img-fallback { padding: 3rem; opacity: 0.4; }
 
 /* Dashboard previews */
-#trophy-sales [role="tab"] {
+#trophy-sales [role="tab"],
+.viewer-choices button {
   min-height: 44px;
   margin-bottom: -1px;
   border-bottom: 2px solid transparent;
   color: var(--fg-muted);
 }
-#trophy-sales [role="tab"]:hover { color: var(--fg); }
-#trophy-sales [role="tab"][aria-selected="true"] {
+#trophy-sales [role="tab"]:hover, .viewer-choices button:hover { color: var(--fg); }
+#trophy-sales [role="tab"][aria-selected="true"],
+.viewer-choices button[aria-pressed="true"] {
   color: var(--fg);
   border-color: currentColor;
+}
+
+/* The toolbar stays in place while a magnified dashboard scrolls. */
+html:has(#trophy-viewer[open]) { overflow: hidden; }
+#trophy-viewer {
+  --image-height: calc(100dvh - 88px);
+  width: min(1216px, 100vw - 24px);
+  /* Match the screenshot's aspect ratio on short, wide screens. */
+  max-width: max(320px, var(--image-height) * 1216 / 731);
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  color: var(--fg);
+  background: var(--bg);
+  box-shadow: 0 20px 70px rgb(0 0 0 / 25%);
+}
+#trophy-viewer::backdrop { background: rgb(0 0 0 / 68%); }
+.viewer-toolbar, .viewer-choices { display: flex; align-items: center; }
+.viewer-toolbar {
+  height: 60px;
+  padding: 0 8px 0 clamp(12px, 3vw, 28px);
+  border-bottom: 1px solid var(--border);
+}
+.viewer-choices {
+  height: 100%;
+  margin-right: auto;
+  gap: clamp(12px, 3vw, 28px);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.viewer-choices button { height: 100%; }
+.viewer-toolbar > button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.viewer-toolbar > button:hover { background: #f2f2f2; }
+.viewer-toolbar button:focus-visible { outline-offset: -3px; }
+#viewer-zoom[aria-pressed="true"] .zoom-plus { display: none; }
+.viewer-image {
+  max-height: var(--image-height);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.viewer-image img {
+  width: 100%;
+  max-height: var(--image-height);
+  object-fit: contain;
+  cursor: zoom-in;
+}
+.viewer-image.zoomed img {
+  width: max(1216px, 160%);
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
 }
 
 /* Wordmark type (tunable via the :root vars above — no rebuild needed) */

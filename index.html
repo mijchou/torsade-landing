@@ -173,8 +173,18 @@
             the gap between the wine industry and its consumers. Built and
             operated by Torsade as a showcase of data-driven discovery.
           </p>
+          <div class="mt-6 grid max-w-[300px] grid-cols-2 gap-3">
+            <a href="https://apps.apple.com/app/id6784374207" class="rounded-lg">
+              <span class="sr-only" data-zh="在 App Store 下載 Yellow Grapes">Download Yellow Grapes on the App Store</span>
+              <img src="images/ios-download.png" width="360" height="120" alt="" loading="lazy" />
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=tw.com.grapes.yellow" class="rounded-lg">
+              <span class="sr-only" data-zh="在 Google Play 下載 Yellow Grapes">Get Yellow Grapes on Google Play</span>
+              <img src="images/android-download.png" width="360" height="120" alt="" loading="lazy" />
+            </a>
+          </div>
           <a href="https://yellow.grapes.com.tw" target="_blank" rel="noopener"
-             class="mt-8 inline-flex items-center gap-2 text-base font-semibold text-fg underline-offset-4 transition-colors hover:text-accentmuted hover:underline"
+             class="mt-6 inline-flex items-center gap-2 text-base font-semibold text-fg underline-offset-4 hover:underline"
              data-zh="前往 Yellow Grapes →">
             Visit Yellow Grapes →
           </a>
@@ -205,10 +215,10 @@
                       aria-selected="false" tabindex="-1" data-zh="商品分析">Product Analysis</button>
             </div>
             <div role="tabpanel" id="overview-panel" aria-labelledby="overview-tab">
-              <a href="images/trophy-sales1.png" target="_blank" rel="noopener"
+              <a href="images/trophy-sales1.png" aria-haspopup="dialog"
                  class="block cursor-zoom-in rounded-xl">
-                <span class="sr-only" data-zh="在新分頁放大查看營收趨勢、商品類別表現、前十大客戶與客戶活躍狀況。">
-                  Open a larger view of revenue trends, category performance, top customers and customer health in a new tab.
+                <span class="sr-only" data-zh="放大查看營收趨勢、商品類別表現、前十大客戶與客戶活躍狀況。">
+                  Enlarge revenue trends, category performance, top customers and customer health.
                 </span>
                 <img src="images/trophy-sales1.png" alt="" width="1216" height="731"
                      class="w-full rounded-xl border border-hairline shadow-lg"
@@ -216,10 +226,10 @@
               </a>
             </div>
             <div role="tabpanel" id="products-panel" aria-labelledby="products-tab" hidden>
-              <a href="images/trophy-sales2.png" target="_blank" rel="noopener"
+              <a href="images/trophy-sales2.png" aria-haspopup="dialog"
                  class="block cursor-zoom-in rounded-xl">
-                <span class="sr-only" data-zh="在新分頁放大查看獎盃銷售排行、商品圖片與庫存變化。">
-                  Open a larger view of trophy sales rankings, the featured product and stock history in a new tab.
+                <span class="sr-only" data-zh="放大查看獎盃銷售排行、商品圖片與庫存變化。">
+                  Enlarge trophy sales rankings, the featured product and stock history.
                 </span>
                 <img src="images/trophy-sales2.png" alt="" width="1216" height="731"
                      class="w-full rounded-xl border border-hairline shadow-lg"
@@ -246,32 +256,56 @@
               The owner can track units sold, revenue and stock levels for each
               design, see what customers order most often and spot shifts in demand.
             </p>
-            <a id="trophy-enlarge" href="images/trophy-sales1.png" target="_blank" rel="noopener"
+            <a id="trophy-enlarge" href="images/trophy-sales1.png" aria-haspopup="dialog"
                class="mt-8 inline-flex items-center gap-2 text-base font-semibold text-fg underline-offset-4 hover:underline"
                data-zh="放大查看儀表板 →">
               View larger image →
             </a>
           </div>
         </div>
+        <dialog id="trophy-viewer" aria-labelledby="trophy-title">
+          <div class="viewer-toolbar">
+            <div class="viewer-choices" role="group" aria-labelledby="trophy-title">
+              <button type="button" aria-pressed="true" data-zh="營運概覽">Business Overview</button>
+              <button type="button" aria-pressed="false" data-zh="商品分析">Product Analysis</button>
+            </div>
+            <button type="button" id="viewer-zoom" aria-pressed="false">
+              <span class="sr-only" data-zh="放大圖片">Zoom image</span>
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <circle cx="10" cy="10" r="7" />
+                <path d="m15.5 15.5 5 5M7 10h6" /><path class="zoom-plus" d="M10 7v6" />
+              </svg>
+            </button>
+            <button type="button" id="viewer-close" autofocus>
+              <span class="sr-only" data-zh="關閉">Close</span>
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M5 5l14 14M19 5 5 19" />
+              </svg>
+            </button>
+          </div>
+          <div class="viewer-image">
+            <img alt="" width="1216" height="731" />
+          </div>
+        </dialog>
       </section>
     </section>
 
     <!-- ─────────────────────────  ABOUT + CONTACT  ─────────────────────── -->
     <section id="contact" class="border-t border-hairline">
       <div class="mx-auto max-w-2xl px-6 py-16 text-center sm:px-8 sm:py-24">
-        <p class="font-brand text-sm font-semibold uppercase tracking-[0.3em] text-fgmuted" data-zh="關於與聯絡">
+        <p class="font-brand text-sm font-semibold uppercase tracking-[0.3em] text-fgmuted" data-zh="聯絡我們">
           About &amp; Contact
         </p>
-        <h2 class="mt-4 font-brand text-3xl font-semibold tracking-tight text-fg sm:text-4xl" data-zh="一起用你的數據打造點什麼。">
+        <h2 class="mt-4 font-brand text-3xl font-semibold tracking-tight text-fg sm:text-4xl" data-zh="一起用數據創造價值。">
           Let's build something together.
         </h2>
-        <p class="mx-auto mt-5 max-w-md text-base leading-relaxed text-fgmuted" data-zh="Torsade Technologies Company Limited 協助各行各業善用數據。歡迎告訴我們你的需求，我們會盡快與你聯繫。">
+        <p class="mx-auto mt-5 max-w-md text-base leading-relaxed text-fgmuted" data-zh="Torsade Technologies Company Limited 協助各行各業善用數據。歡迎告訴我們你的需求，我們會盡快與你聯絡。">
           Torsade Technologies Company Limited helps businesses make better use
           of their data. Tell us what you're working on and we'll be in touch.
         </p>
-        <a href="mailto:contact@torsade.com.tw"
+        <a href="mailto:mchou@torsade.com.tw"
            class="mt-10 inline-flex items-center justify-center rounded-md bg-accent px-8 py-4 text-base font-semibold tracking-wide text-bg transition-opacity hover:opacity-90">
-          contact@torsade.com.tw
+          mchou@torsade.com.tw
         </a>
       </div>
     </section>
@@ -289,7 +323,7 @@
         <a href="#services" class="transition-colors hover:text-fg" data-zh="我們的服務">Services</a>
         <a href="#work" class="transition-colors hover:text-fg" data-zh="案例">Work</a>
         <a href="pricing/" data-site-link class="transition-colors hover:text-fg" data-zh="專案預算">Pricing</a>
-        <a href="mailto:contact@torsade.com.tw" class="transition-colors hover:text-fg">contact@torsade.com.tw</a>
+        <a href="mailto:mchou@torsade.com.tw" class="transition-colors hover:text-fg">mchou@torsade.com.tw</a>
       </nav>
     </div>
     <div class="mx-auto max-w-6xl px-6 pb-8 sm:px-8">
