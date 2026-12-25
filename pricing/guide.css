@@ -55,14 +55,14 @@
   padding-block: 1.25rem;
   border-bottom: 1px solid var(--border);
 }
-.price-list dt { font-size: 1.45rem; line-height: 1.2; font-weight: 600; }
-.price-list .description {
+.price-list dt, .app-budgets tbody th { font-size: 1.45rem; line-height: 1.2; font-weight: 600; }
+.price-list .description, .app-budgets td:first-of-type {
   color: var(--fg-muted);
   font-size: .9375rem;
   line-height: 1.6;
   text-wrap: pretty;
 }
-.price {
+.price, .app-budgets td:last-child {
   white-space: nowrap;
   text-align: right;
   font-weight: 500;
@@ -73,7 +73,28 @@
 }
 .unit { font-size: .875rem; color: var(--fg-muted); letter-spacing: 0; }
 .note { font-size: .875rem; line-height: 1.65; color: var(--fg-muted); text-wrap: pretty; }
-.rates { padding-bottom: clamp(3.5rem, 7vw, 6rem); }
+.rates, #app-budgets { padding-bottom: clamp(3.5rem, 7vw, 6rem); }
+
+#app-budgets .lead { max-width: 48rem; }
+.app-budgets {
+  width: 100%;
+  margin-top: 2rem;
+  text-align: left;
+}
+.app-budgets th { text-align: inherit; }
+.app-budgets thead th {
+  padding-bottom: .85rem;
+  border-bottom: 1px solid var(--fg);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.app-budgets tbody tr { border-bottom: 1px solid var(--border); }
+@media (min-width: 960px) {
+  .app-budgets thead th:first-child { width: 26%; }
+  .app-budgets thead th:last-child { width: 26%; text-align: right; }
+  .app-budgets tbody :is(th, td) { padding-block: 1.25rem; }
+  .app-budgets :is(th, td):not(:last-child) { padding-right: 2rem; }
+}
 
 .split {
   display: grid;
@@ -149,13 +170,26 @@ summary:hover { color: var(--accent-muted); }
 
 :lang(zh-Hant) .intro h1 { font-size: clamp(2rem, 4.35vw, 3.625rem); line-height: 1.25; }
 :lang(zh-Hant) .section-title { font-size: clamp(1.8rem, 2.7vw, 2.375rem); line-height: 1.35; }
-:lang(zh-Hant) .price-list dt { font-size: 1.25rem; }
+:lang(zh-Hant) .price-list dt, :lang(zh-Hant) .app-budgets tbody th { font-size: 1.25rem; }
 :lang(zh-Hant) .kicker { font-size: .875rem; }
 
 @media (max-width: 959px) {
   .price-list > div { grid-template-columns: 1fr auto; gap: .5rem 2rem; align-items: baseline; }
   .price-list .description { grid-column: 1 / -1; max-width: 36rem; }
   .price { grid-column: 2; grid-row: 1; }
+  .app-budgets, .app-budgets tbody { display: block; }
+  .app-budgets { margin-top: 1.5rem; border-top: 1px solid var(--fg); }
+  .app-budgets thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .app-budgets tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: .5rem 1rem;
+    padding-block: 1.2rem;
+  }
+  .app-budgets tbody :is(th, td) { padding: 0; }
+  .app-budgets td:first-of-type { grid-column: 1 / -1; }
+  .app-budgets td:last-child { grid-column: 2; grid-row: 1; }
   .split { grid-template-columns: 1fr; row-gap: 2rem; }
   .split > div:first-child { max-width: 36rem; }
   .estimate-top { justify-content: flex-start; column-gap: 4rem; }
@@ -173,12 +207,15 @@ summary:hover { color: var(--accent-muted); }
   :lang(zh-Hant) .intro h1 { font-size: clamp(1.65rem, 7.8vw, 2.3rem); }
   .rates-heading { font-size: .75rem; }
   .price-list > div { column-gap: .65rem; padding-block: 1.1rem; }
-  .price-list dt { font-size: 1.25rem; text-wrap: balance; }
-  :lang(zh-Hant) .price-list dt { font-size: 1.125rem; }
-  .price { font-size: 1rem; }
+  .price-list dt, .app-budgets tbody th { font-size: 1.25rem; text-wrap: balance; }
+  :lang(zh-Hant) .price-list dt, :lang(zh-Hant) .app-budgets tbody th { font-size: 1.125rem; }
+  .price, .app-budgets td:last-child { font-size: 1rem; }
   .unit { font-size: .8125rem; }
   .text-link { gap: .4rem; font-size: .875rem; }
-  .price-list .description { font-size: .9rem; }
+  .price-list .description, .app-budgets td:first-of-type { font-size: .9rem; }
+  .app-budgets tbody tr { column-gap: .5rem; padding-block: 1.1rem; }
+  :lang(en) .app-budgets tbody tr { grid-template-columns: 1fr; gap: .4rem; }
+  :lang(en) .app-budgets td:last-child { grid-column: 1; grid-row: 2; text-align: left; }
   .running-costs > div, .estimate-top { flex-direction: column; }
   .steps h3, summary { font-size: 1.05rem; }
   .steps p, .questions p { font-size: .9375rem; }
@@ -186,6 +223,6 @@ summary:hover { color: var(--accent-muted); }
 @media (max-width: 374px) {
   .intro .flex { column-gap: .9rem; }
   .text-link { font-size: .8125rem; }
-  .price-list dt { font-size: 1.125rem; }
-  .price { font-size: .9375rem; }
+  .price-list dt, .app-budgets tbody th { font-size: 1.125rem; }
+  .price, .app-budgets td:last-child { font-size: .9375rem; }
 }
