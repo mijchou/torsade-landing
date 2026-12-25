@@ -73,6 +73,7 @@
 }
 .unit { font-size: .875rem; color: var(--fg-muted); letter-spacing: 0; }
 .note { font-size: .875rem; line-height: 1.65; color: var(--fg-muted); text-wrap: pretty; }
+.assumptions-note { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border); font-size: .9375rem; }
 .rates, #app-budgets { padding-bottom: clamp(3.5rem, 7vw, 6rem); }
 
 #app-budgets .lead { max-width: 48rem; }
